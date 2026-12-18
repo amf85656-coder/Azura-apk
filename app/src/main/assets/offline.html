@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SERVER OFFLINE</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #070b12;
+            --card: #111827;
+            --border: #1f2937;
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --accent: #22d3ee;
+            --accent-2: #0ea5e9;
+            --danger: #f87171;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background:
+                radial-gradient(circle at 50% 0%, #0f172a 0%, var(--bg) 65%);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        .wrap {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 18px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 460px;
+            background: rgba(17, 24, 39, 0.94);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 26px 22px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .icon {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 16px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            background: rgba(248, 113, 113, 0.12);
+            border: 1px solid rgba(248, 113, 113, 0.35);
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            text-align: center;
+            font-size: 24px;
+            letter-spacing: 2px;
+            color: var(--danger);
+        }
+
+        p.sub {
+            margin: 0 0 22px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .steps {
+            background: rgba(7, 11, 18, 0.75);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+        }
+
+        .steps h2 {
+            margin: 0 0 10px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+        }
+
+        .steps ol {
+            margin: 0;
+            padding-left: 20px;
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .steps code {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: #020617;
+            border: 1px solid #1e293b;
+            color: #7dd3fc;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 13px;
+            word-break: break-all;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-decoration: none;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #041016;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border-color: #334155;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .foot {
+            margin-top: 16px;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <main class="card">
+            <div class="icon">&#9888;&#65039;</div>
+            <h1>SERVER OFFLINE</h1>
+            <p class="sub">Aplikasi Azura tidak dapat terhubung ke server lokal di <strong>127.0.0.1:5000</strong>.</p>
+
+            <section class="steps">
+                <h2>Langkah menjalankan server</h2>
+                <ol>
+                    <li>Buka aplikasi <strong>Termux</strong>.</li>
+                    <li>Jalankan perintah berikut:
+                        <br>
+                        <code>python3 ~/azura.py</code>
+                    </li>
+                    <li>Kembali ke aplikasi Azura lalu tekan <strong>COBA LAGI</strong>.</li>
+                </ol>
+            </section>
+
+            <div class="actions">
+                <a class="btn btn-primary" href="azura://open-termux">BUKA TERMUX</a>
+                <button class="btn btn-secondary" type="button" onclick="retryServer()">COBA LAGI</button>
+            </div>
+
+            <div class="foot">Pastikan server Azura berjalan di Termux.</div>
+        </main>
+    </div>
+
+    <script>
+        function retryServer() {
+            window.location.href = "http://127.0.0.1:5000/";
+        }
+    </script>
+</body>
+</html>
